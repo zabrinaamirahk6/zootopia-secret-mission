@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172B46">
+<title>ZPD • Classified Message</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div><div id="veil"></div>
+<div id="scan"></div><div id="fx" aria-hidden="true"></div>
+
+<nav id="hud" aria-label="Mission navigation" hidden>
+  <button class="hbtn" id="back" type="button">← BACK</button>
+  <button class="hbtn" id="hq" type="button" aria-label="Return to HQ">⌂ <span>RETURN TO HOME</span></button>
+  <p id="prog"></p>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<main>
+  <!-- 1 · ARRIVAL -->
+  <section class="stage active" id="s1" aria-labelledby="h1">
+    <div class="hero">
+      <figure class="case">
+        <img data-asset="together" alt="Judy Hopps and Nick Wilde taking a selfie under a blue sky">
+        <figcaption>Case file: Hopps &amp; Wilde</figcaption>
+      </figure>
+      <div class="panel">
+        <p class="tag">ZPD • CLASSIFIED MESSAGE</p>
+        <h1 id="h1">Heii Nick Wilde! You’ve got a secret mission!</h1>
+        <p class="sub">See to it that you get the job done right, Wilde.</p>
+        <button class="zbtn" id="accept" type="button">Accept mission</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · SECURITY CHECK -->
+  <section class="stage" id="s2" aria-labelledby="h2">
+    <div class="terminal" id="term">
+      <div class="id feed" role="img" aria-label="Downtown Zootopia security camera view">
+        <p class="idmeta"><b>ZPD Terminal 07</b>Downtown camera feed<br>TOP SECRET: Authorized Access Only.</p>
+      </div>
+      <form id="gate" novalidate autocomplete="off">
+        <h2 id="h2">Identity verification</h2>
+        <p>Ask Judy Hopps directly for the password to unlock your secret message!</p>
+        <label class="sr" for="pw">Password</label>
+        <input id="pw" type="password" placeholder="Enter the secret password..." autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        <button class="zbtn" type="submit">Verify identity</button>
+        <p id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3 · THE LETTER -->
+  <section class="stage" id="s3" aria-labelledby="h3">
+    <div class="mail">
+      <div class="intro" id="intro">
+        <h2 id="h3">Officer Hopps has a message for you.</h2>
+        <p>Looks like someone’s having a rough day today. Here’s a little secret to make your day better!</p>
+        <div class="seal" id="seal" aria-hidden="true"><span>ZPD</span></div>
+        <button class="zbtn" id="open" type="button">Open classified message</button>
+      </div>
+      <article class="letter" id="letter" hidden aria-label="Letter from Judy Hopps"></article>
+      <div id="sentinel"></div>
+      <button class="zbtn blue" id="toFinal" type="button" hidden>Continue</button>
+    </div>
+  </section>
+
+  <!-- 4 · REWARD -->
+  <section class="stage" id="s4" aria-labelledby="h4">
+    <div class="final">
+      <h2 id="h4">One last thing...</h2>
+      <p>Your reward is ready. Collect it responsibly.</p>
+      <div class="badgebox" id="badgebox"><img class="badge" data-asset="badge" alt="Judy Hopps' ZPD police badge"></div>
+      <button class="zbtn big" id="trophy" type="button">Get my trophy</button>
+      <p id="quip" role="status" aria-live="polite"></p>
+      <button class="zbtn blue" id="toBonus" type="button">Bonus mission: catch the donut</button>
+    </div>
+  </section>
+
+  <!-- 5 · BONUS: CATCH THE DONUT -->
+  <section class="stage" id="s5" aria-labelledby="h5">
+    <div class="terminal game">
+      <p class="tag">BONUS MISSION • ZPD TRAINING</p>
+      <h2 id="h5">Officer Wilde, prove that you're still useful.</h2>
+      <p>Catch as many donuts as you can before your break ends.</p>
+      <div class="hudrow"><span>Score <b id="score">0</b></span><span>Time <b id="time">15</b></span></div>
+      <div id="arena" aria-label="Donut arena"></div>
+      <p id="result" role="status" aria-live="polite"></p>
+      <button class="zbtn" id="start" type="button">Start</button>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
